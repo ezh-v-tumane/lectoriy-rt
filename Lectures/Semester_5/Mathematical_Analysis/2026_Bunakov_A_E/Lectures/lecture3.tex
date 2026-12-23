@@ -1,0 +1,191 @@
+\begin{proof}
+    Докажем первую часть утверждения. Для доказательства того, что из дифференцируемости \(f\) в
+    точке \(z_0\) следует условие Коши--Римана, воспользуемся определением производной через
+    \(\alpha\). Пусть \(A = B + iC\), где \(B, C \in \R\), и \(\alpha(\Delta z) = \beta(\Delta x,
+    \Delta y) + i\gamma(\Delta x, \Delta y)\), где \(\beta, \gamma \to 0\) при \((\Delta x,
+    \Delta y) \to (0, 0)\). Тогда определение перезаписывается в следующее выражение:
+    \begin{align}
+        [u(x_0 + \Delta x, y_0 + \Delta y) &+ iv(x_0 + \Delta x, y_0 + \Delta y)] -
+        [u(x_0, y_0) + iv(x_0, y_0)] = \nonumber \\
+        &= (B + iC)(\Delta x + i\Delta y) + (\beta (\Delta x, \Delta y) + i \gamma
+        (\Delta x, \Delta y)) \sqrt{(\Delta x)^2 + (\Delta y)^2}. \label{9_eq:dif_split}
+    \end{align}
+
+    Отдельно напишем вещественную и мнимую части:
+    \[
+        u(x_0 + \Delta x, y_0 + \Delta y) - u(x_0, y_0) = B \Delta x - C \Delta y + \beta(\Delta x,
+        \Delta y)\sqrt{(\Delta x)^2 + (\Delta y)^2};
+    \]
+    \[
+        v(x_0 + \Delta x, y_0 + \Delta y) - v(x_0, y_0) = C \Delta x + B \Delta y + \gamma(\Delta x,
+        \Delta y)\sqrt{(\Delta x)^2 + (\Delta y)^2}.
+    \]
+
+    Из многомерного анализа следует, что \(u_x(x_0, y_0) = B\), \(u_y(x_0, y_0) = -C\),
+    \(v_x(x_0, y_0) = C\), \(v_y(x_0, y_0) = B\), а также то, что \(u, v\) дифференцируемы в точке
+    \((x_0, y_0)\).
+
+    Теперь докажем в обратную сторону. Из условий Коши--Римана следуют записи, сделанные при
+    доказательстве прошлого пункта при разделении на вещественную и мнимую части. Сложив их,
+    получим определение дифференцируемости функции \(f(z)\) в \(z_0\).
+
+    Доказательство второго пункта утверждения следует из доказательства первого, ведь производная
+    равна \(A = B + iC = u_x(x_0, y_0) + i v_x(x_0, y_0)\).
+\end{proof}
+
+\begin{note}
+    Как и в вещественном анализе, верны теоремы об арифметических свойствах дифференцируемых
+    функций и о суперпозиции дифференцируемых функций.
+\end{note}
+
+\begin{example}
+    \(e^z\) дифференцируема всюду в \(\Co\). \(|z|^2\) дифференцируема лишь в нуле.
+\end{example}
+
+\begin{definition}\label{9:def_reg}
+    Функция \(f(z)\) называется \textit{регулярной на непустом открытом множестве \(A\)}, если
+    \(f(z)\) дифференцируема в любой точке \(A\). Функция \(f(z)\) называется \textit{регулярной на
+    непустом множестве \(E\)}, если \(f(z)\) регулярна на некотором открытом множестве \(A\) таком,
+    что \(E \subset A\).
+\end{definition}
+
+\begin{note}
+    Для регулярных функций справедливы арифметические свойства, аналогичные свойствам
+    дифференцируемых функций (сумма, произведение и частное при ненулевом знаменателе регулярных
+    функций~--- регулярны).
+\end{note}
+
+\begin{definition}
+    \textit{Целыми функциями} будем называть функции, регулярные на \(\Co\).
+\end{definition}
+
+\Section{Функциональные последовательности и ряды}
+
+Пусть есть множество \(E \subset \Co\) и на \(E\) заданы \(f_n(z)\). Если каждая \(f_n \colon E
+\to \Co\), то последовательность \(\{f_n\}\) будем называть \textit{функциональной}.
+
+\begin{definition}\label{10:def_unif_conv}
+    Последовательность \(\{f_n\}\) \textit{сходится равномерно} к некоторой функции \(f\) на \(E\),
+    если \(\forall \epsilon \hm> 0 \, \exists N \in \N \colon \forall n \ge N \ \& \ \forall z \in E
+    \colon |f_n(z) - f(z)| < \epsilon\). Обозначается как
+    \(f_n \mathrel{\mathop{\rightrightarrows}\limits_{E}} f\).
+\end{definition}
+
+\begin{definition}\label{10:def_func_series}
+    Сумму вида \(S(z) = \sum\limits_{n = 0}^{\infty} f_n\) будем называть \textit{функциональным
+    рядом}. Ряд \textit{сходится равномерно}, если равномерно сходятся его частичные суммы.
+\end{definition}
+
+\begin{statement}\label{10:unif_cont}
+    Пусть \(\forall n \in \N \colon f_n(z) \in C(E)\) и \(f_n
+    \mathrel{\mathop{\rightrightarrows}\limits_{E}} f\). Тогда \(f(z) \in C(E)\).
+\end{statement}
+
+\begin{anote}
+    Здесь и далее я буду использовать обозначения для сокращения записи дифференцируемости функции
+    и её непрерывности. Если функция непрерывна на множестве \(E\), то это будет обозначаться
+    \(f(z) \in C(E)\). Аналогично, для дифференцируемости будем использовать \(f(z) \in D(E)\).
+    Вероятно, вы уже встречались с подобными обозначениями на семинарах.
+\end{anote}
+
+\begin{statement}[Признак Вейерштрасса равномерной сходимости функциональных рядов]%
+    \label{10:weierstrass_m_test}
+    Пусть \(\forall n \ge N \ \& \ \forall z \in E \colon |f_n(z)| < a_n\) и ряд
+    \(\sum\limits_{n = 0}^{\infty} a_n\) сходится. Тогда функциональный ряд
+    \(\sum\limits_{n = 0}^{\infty} f_n(z)\) сходится равномерно на множестве \(E\).
+\end{statement}
+
+
+\Section{Интеграл вдоль кривой}
+
+Пусть кривая \(\gamma\) КНД, а также задана функция \(f(z) = u(x, y) + iv(x, y) \in C(\gamma)\).
+\textit{Интегралом первого рода} будем называть \(\int\limits_{\gamma} f(z) |dz| =
+\int\limits_\alpha^\beta f(z(t)) |z'(t)|\,dt\), где \(z(t)\), \(t \in [\alpha, \beta]\),~---
+параметризация кривой \(\gamma\). Название обусловлено подобием данного интеграла криволинейному
+интегралу первого рода из курса кратных интегралов и теории поля. Действительно,
+\(\int\limits_\alpha^\beta f(z(t)) |z'(t)|\,dt = \int\limits_\alpha^\beta [u(x(t), y(t)) +
+iv(x(t), y(t))] \sqrt{(x'(t))^2 + (y'(t))^2}\,dt = \int\limits_\gamma u\,ds + i\int\limits_\gamma
+v\,ds\). Введём свойства интеграла первого рода.
+
+\begin{properties}
+    \item \(\int\limits_{\gamma} |dz| = l(\gamma)\)~--- длина кривой.
+    \item \(\int\limits_{\gamma} (af + bg) |dz| = a \int\limits_{\gamma} f |dz| + b
+    \int\limits_{\gamma} g |dz|\)~--- свойство линейности.
+    \item Пусть \(\gamma = \gamma_1 \gamma_2\). Тогда \(\int\limits_{\gamma} f |dz| =
+    \int\limits_{\gamma_1} f |dz| + \int\limits_{\gamma_2} f |dz|\).
+    \item \(\int\limits_{\gamma} f |dz| = \int\limits_{\gamma^{-1}} f |dz|\).
+\end{properties}
+
+Теперь введём \textit{интеграл второго рода} \(\int\limits_{\gamma} f(z) dz =
+\int\limits_\alpha^\beta f(z(t)) z'(t)\,dt\). Введём его свойства.
+
+\begin{properties}
+    \item \(\int\limits_{\gamma} (af + bg) dz = a \int\limits_{\gamma} f dz + b
+    \int\limits_{\gamma} g dz\)~--- свойство линейности.
+    \item Пусть \(\gamma = \gamma_1 \gamma_2\). Тогда \(\int\limits_{\gamma} f dz =
+    \int\limits_{\gamma_1} f dz + \int\limits_{\gamma_2} f dz\).
+    \item \(\int\limits_{\gamma} f dz = -\int\limits_{\gamma^{-1}} f dz\).
+\end{properties}
+
+Выведем оценку для интегралов первого и второго рода функции \(f \in C(\gamma)\) (также можно
+называть функцию \(f\) непрерывной на своём носителе):
+\begin{equation}\label{11_eq:int_estimate}
+    \left|\int\limits_{\gamma} f(z) dz\right| \le \int\limits_{\gamma} |f(z)| |dz| \le l(\gamma)
+    \cdot \max\limits_{\gamma}{|f(z)|}.
+\end{equation}
+
+\begin{proof}
+    Докажем первое неравенство. Обозначим \(I = \int\limits_{\gamma} f(z) dz\). При \(I = 0\)
+    неравенство верно. При \(I \ne 0\) можно использовать запись \(I = |I|e^{i\theta}\). Отсюда
+    \(|I| = Ie^{-i\theta} = \int\limits_{\gamma} e^{-i\theta} f(z) dz =
+    \int\limits_{\alpha}^{\beta} e^{-i\theta} f(z(t)) z'(t) dt = \int\limits_{\alpha}^{\beta}
+    \re{[\dots]} dt + i \int\limits_{\alpha}^{\beta} \im{[\dots]} dt\). Заметим, что интеграл во
+    втором слагаемом обращается в нуль, так как \(|I| \in \R\). Так как для любого комплексного
+    числа его действительная часть меньше или равна его модулю, то, продолжая оценку, получим:
+    \(\int\limits_{\alpha}^{\beta} \re{[\dots]} dt + i \int\limits_{\alpha}^{\beta} \im{[\dots]} dt
+    \hm\le \int\limits_{\alpha}^{\beta} |f(z(t))| \cdot |z'(t)| dt = \int\limits_{\gamma} |f(z)|
+    |dz|\).
+
+    Второе неравенство доказывается тривиально исходя из того, что функция в каждой точке своего
+    носителя меньше или равна максимуму функции на носителе.
+\end{proof}
+
+\begin{statement}\label{11:int_limit_seq}
+    Если \(\gamma\)~--- КНД кривая, \(\forall n \ f_n(z) \in C(\gamma)\) и \(f_n \rightrightarrows
+    f\), то \(\int\limits_{\gamma} f_n(z) dz \hm\rightarrow \int\limits_{\gamma} f(z) dz\).
+\end{statement}
+
+\begin{proof}
+    Зафиксируем \(\epsilon > 0\). Из условий утверждения следует, что для него \(\exists N \colon \
+    \forall n \ge N \hm\rightarrow \max\limits_{\gamma}{|f_n(z) - f(z)| \le \epsilon}\), а из оценки
+    \eqref{11_eq:int_estimate} следует, что \(\left|\int\limits_{\gamma} (f_n(z) - f(z)) dz\right|
+    \le l(\gamma) \hm \cdot \max\limits_{\gamma}{|f_n(z) - f(z)|} \le l(\gamma)\epsilon\). В силу
+    произвольности \(\epsilon\) (и фиксированности \(l(\gamma)\)) получаем
+    \(\int\limits_{\gamma} f_n(z) dz \to \int\limits_{\gamma} f(z) dz\).
+\end{proof}
+
+Аналогичное утверждение можно также сформулировать для рядов:
+
+\begin{statement}\label{11:int_term_by_term}
+    Если \(\gamma\)~--- КНД кривая, \(\forall n \ f_n(z) \in C(\gamma)\) и
+    \(\sum\limits_{n=0}^{\infty}f_n \rightrightarrows f\), то \(\int\limits_{\gamma}
+    \sum\limits_{n=0}^{\infty} f_n(z) dz = \sum\limits_{n=0}^{\infty} \int\limits_{\gamma} f_n(z)
+    dz = \int\limits_{\gamma} f(z) dz\).
+\end{statement}
+
+\begin{definition}\label{11:def_curve_image}
+    Пусть задана КНД кривая \(\gamma\) с параметризацией \(z = z(t)\) на \([a, b]\) и регулярное на
+    \(\gamma\) отображение \(w = f(z)\). \textit{Образом \(\gamma\)} будем называть кривую с
+    параметризацией \(w = f(z(t))\).
+\end{definition}
+
+\begin{statement}\label{11:int_change_var}
+    Пусть задана КНД кривая \(\gamma\) с параметризацией \(z = z(t)\) на \([a, b]\), регулярное на
+    \(\gamma\) отображение \(w = f(z)\), а также \(F(w) \in C(\Gamma)\), где \(\Gamma = f(\gamma)\).
+    Тогда \(\int\limits_{\Gamma}F(w)dw = \int\limits_{\gamma} F(f(z))\cdot f'(z) dz\).
+\end{statement}
+
+\begin{proof}
+    \(w(t) = f(z(t))\). Расписав правую и левую части в пределах параметризации и воспользовавшись
+    теоремой о дифференцируемости сложной функции, получим тождественные равенства.
+\end{proof}
